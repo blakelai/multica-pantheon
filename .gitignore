@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.pilot.lock*
+baseline*.json
+*.log
+.DS_Store
