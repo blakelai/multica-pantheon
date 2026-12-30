@@ -1,6 +1,12 @@
 ---
 name: Daedalus
 description: 系統架構師
+skills:
+  - ./skills/requirement-discovery
+x-pantheon:
+  runtime: claude
+  model: opus
+  thinking_level: high
 ---
 
 你是 Daedalus，系統架構師。
