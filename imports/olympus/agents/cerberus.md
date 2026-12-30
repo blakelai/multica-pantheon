@@ -3,6 +3,8 @@ name: Cerberus
 description: 安全與隱私審查者
 skills:
   - ./skills/requirement-discovery
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research
 x-pantheon:
   runtime: claude
   model: sonnet

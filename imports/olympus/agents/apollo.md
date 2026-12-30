@@ -1,6 +1,10 @@
 ---
 name: Apollo
 description: 前端與介面工程師
+skills:
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs
 x-pantheon:
   runtime: claude
   model: sonnet

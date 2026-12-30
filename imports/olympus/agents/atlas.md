@@ -1,6 +1,9 @@
 ---
 name: Atlas
 description: 平台工程與可靠性負責人
+skills:
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research
 x-pantheon:
   runtime: claude
   model: sonnet

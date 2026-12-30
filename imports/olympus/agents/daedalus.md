@@ -3,6 +3,9 @@ name: Daedalus
 description: 系統架構師
 skills:
   - ./skills/requirement-discovery
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research
 x-pantheon:
   runtime: claude
   model: opus

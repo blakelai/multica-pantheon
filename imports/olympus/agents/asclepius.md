@@ -3,6 +3,8 @@ name: Asclepius
 description: 獨立品質驗證工程師
 skills:
   - ./skills/requirement-discovery
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs
 x-pantheon:
   runtime: claude
   model: sonnet

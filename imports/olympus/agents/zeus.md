@@ -3,6 +3,8 @@ name: Zeus
 description: 工程交付主管
 skills:
   - ./skills/requirement-discovery
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design
+  - https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research
 x-pantheon:
   runtime: claude
   model: sonnet

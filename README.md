@@ -89,3 +89,23 @@ Google 登入與既有帳號信箱相同時，如何兼顧帳號安全與登入�
 |Superbrain|Prometheus、Epimetheus|opus|high|
 
 既有小隊可在 Agent 編輯頁依表設定 Model 和 Thinking level，或將上段與表格交給有管理權的 Agent 核對後套用。若原有模型由其他 Runtime 提供，請依[官方設定說明](https://multica.ai/docs/agents-create)先檢查供應商支援的組合。更新後重新匯出可能遺失自訂欄位，請保留來源 Markdown。
+
+## Olympus 的 Matt Pocock Skills
+
+透過 Multica 的外部 Skill URL 引用 [Matt Pocock Skills 固定版本](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581)。下表僅列新增技能。原有需求探索、Claude 模型及推理強度均保留。
+
+|成員|技能來源|適用情境|
+|---|---|---|
+|Zeus|[codebase-design](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design)、[research](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research)|評估工作邊界及查證技術依賴。|
+|Hermes|[domain-modeling](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling)、[research](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research)|整理領域詞彙，追溯業務規則來源。|
+|Daedalus|[codebase-design](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design)、[domain-modeling](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling)、[research](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research)|設計模組介面、整理 ADR 並驗證技術假設。|
+|Apollo|[prototype](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype)、[tdd](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd)、[diagnosing-bugs](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs)|用可丟棄原型驗證互動，測試驅動實作並重現缺陷。|
+|Hephaestus|[codebase-design](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design)、[tdd](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd)、[diagnosing-bugs](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs)|設計後端契約，以行為測試驗證修復。|
+|Asclepius|[tdd](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd)、[diagnosing-bugs](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs)|先重現問題並補回歸測試，產品修正交原作者。|
+|Themis|[code-review](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review)、[codebase-design](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design)|從規範與需求兩面審查差異，檢視模組邊界。|
+|Cerberus|[code-review](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review)、[research](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research)|依權限規範與官方文件查核風險，只在原單記錄。|
+|Atlas|[diagnosing-bugs](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs)、[research](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research)|定位 CI 與環境異常，核對供應商文件。|
+
+新小隊匯入 Olympus 時，請讓匯入 Agent 解析每份成員檔的 skills 清單。相同 URL 只需匯入一次，再關聯到對應成員。既有小隊可在 Skills 選 Import from URL，使用表中的技能連結，並在各成員設定中新增關聯。若已有同名技能，先核對來源與版本，避免覆寫其他團隊的內容。驗收時核對 7 個外部技能、21 個外部關聯和 5 個需求探索關聯。
+
+技能只在適合的任務中使用。Phase 1 維持唯讀分析，沒有文件寫入授權時把研究結果留在 Issue。TDD 不授予 QA 修改產品的權限。code-review 預期使用子代理，若 Runtime 不允許，分兩輪核對規範與需求，揭露未做獨立平行審查。通用程式碼審查無法涵蓋所有安全檢查。任何工具安裝、外部發布或基礎設施變更都須符合原有授權。
