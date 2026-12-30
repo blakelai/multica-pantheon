@@ -1,5 +1,7 @@
 # Pantheon｜Multica 初始化 SOP
 
+**新版匯入**　[Squad 與 Workflow 快速匯入](IMPORT.md)。請保留 profiles.py，供新版初始化與試點共用。
+
 使用 Multica 協調 Olympus 工程小隊與 Superbrain 決策小隊。先依本文建立 12 位 Agent，再按 [M0–M2 操作指南](M0-M2.md) 執行會員顯示名稱試點。
 
 試點採用合成資料與紙上演練。離線測試使用模擬 CLI，尚未在真實工作區驗收。請使用隔離工作區，新增的狀態也會出現在 Default Workflow。

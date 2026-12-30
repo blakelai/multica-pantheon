@@ -185,11 +185,11 @@ def validate_steps(wf, expected):
             )
 
 
-def setup(ids, email, apply=False):
+def setup(ids, email, apply=False, *, workflow_only=False):
     expected = steps(ids)
     catalog = cli("issue-status", "list", "--include-archived")
     wf = unique(cli("workflow", "list"), "name", NAME)
-    project = unique(cli("project", "list"), "title", NAME)
+    project = None if workflow_only else unique(cli("project", "list"), "title", NAME)
     check(not project or wf, "同名專案已存在但無專用流程")
     if wf:
         validate_steps(cli("workflow", "get", wf["id"]), expected)
@@ -225,7 +225,7 @@ def setup(ids, email, apply=False):
         "新增流程",
         not wf,
         "新增私有專案",
-        not project,
+        not project and not workflow_only,
     )
     if not apply:
         return project
@@ -248,6 +248,8 @@ def setup(ids, email, apply=False):
             path.write_text(json.dumps(expected), encoding="utf8")
             wf = cli("workflow", "create", "--name", NAME, "--steps-file", str(path))
             validate_steps(cli("workflow", "get", wf["id"]), expected)
+    if workflow_only:
+        return wf
     if not project:
         cli(
             "project",

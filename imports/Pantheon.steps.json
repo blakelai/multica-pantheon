@@ -1,0 +1,128 @@
+[
+  {
+    "status_key": "backlog"
+  },
+  {
+    "status_key": "todo"
+  },
+  {
+    "new_status": {
+      "name": "PT Intake",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Design",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Scope",
+      "category": "started",
+      "color": "#2563eb"
+    },
+    "handler": {
+      "type": "project_lead"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Wait",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Debate",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Check",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Gate",
+      "category": "started",
+      "color": "#2563eb"
+    },
+    "handler": {
+      "type": "project_lead"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Front",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Back",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Cases",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Review",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Security",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Qa",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Integrate",
+      "category": "started",
+      "color": "#2563eb"
+    }
+  },
+  {
+    "new_status": {
+      "name": "PT Accept",
+      "category": "started",
+      "color": "#2563eb"
+    },
+    "handler": {
+      "type": "project_lead"
+    }
+  },
+  {
+    "status_key": "done"
+  },
+  {
+    "status_key": "cancelled"
+  }
+]

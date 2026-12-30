@@ -1,5 +1,7 @@
 """Pantheon bootstrap for Multica CLI. Python 3.9+."""
+
 import argparse
+import profiles
 import json
 import subprocess
 import sys
@@ -28,13 +30,16 @@ RULES = {
     "Superbrain": """僅分析及記錄，不修改程式或執行方案。Athena 分別向三人提供相同原始問題。各自提交事實、未知、假設、方案與可推翻條件後再交換。無法隔離時註明非盲審。先重述對方最強論據，再互相質詢、逐輪記錄立場變化。最多三輪或30分鐘，缺實證請 Olympus 驗證。鎖定選項後各投一票，禁止代投。缺任何一票標記 PENDING。D1 低風險需至少兩票，D2 可逆中風險另需緩解措施，D3 高風險需全票，D4 不可逆或重大商業安全影響必交人。未達門檻、重大異議未解或超出授權交 PM。輸出決策 ID、選項、每票及依據、異議、風險級別、狀態、行動、回滾及重評條件。投票不授予執行權。""",
 }
 
+
 def cli(*args):
     out = subprocess.check_output(["multica", *args, "--output", "json"], timeout=90)
     return json.loads(out)
 
+
 def check(ok, message):
     if not ok:
         raise ValueError(message)
+
 
 def index(kind, names):
     found = {}
@@ -45,67 +50,135 @@ def index(kind, names):
                 found[name] = cli(kind, "get", obj["id"])
     return found
 
+
 def run(runtime, apply):
     specs = {}
+    legacy = {}
     for team, people in TEAMS.items():
         print(team, "Leader", next(iter(people)))
         for name, role in people.items():
             print(" ", name, role.split("。")[0])
-            specs[name] = dict(runtime_id=runtime, description=role,
-                instructions=f"Pantheon / {team} / {name}\n{role}\n{COMMON}\n{RULES[team]}")
+            specs[name] = dict(
+                runtime_id=runtime,
+                description=profiles.ROLES[name][0],
+                instructions=profiles.instructions(name),
+            )
+            legacy[name] = dict(
+                runtime_id=runtime,
+                description=role,
+                instructions=f"Pantheon / {team} / {name}\n{role}\n{COMMON}\n{RULES[team]}",
+            )
     if not runtime:
         check(not apply, "請提供 --runtime")
         return
-    check(any(r["id"] == runtime for r in cli("runtime", "list") or []), "目前 workspace 找不到此 Runtime ID")
+    check(
+        any(r["id"] == runtime for r in cli("runtime", "list") or []),
+        "目前 workspace 找不到此 Runtime ID",
+    )
     agents = index("agent", specs)
     squads = index("squad", TEAMS)
     members = {}
     for name, obj in agents.items():
+        if all(obj.get(k) == v for k, v in legacy[name].items()):
+            print(name, "保留既有 v1 指令")
+            continue
         for k, v in specs[name].items():
+            if k == "description":
+                continue
+            if k == "instructions":
+                check(
+                    str(obj.get(k, "")).strip() == v.strip(),
+                    f"{name} 指令不符，請核對匯入內容",
+                )
+                continue
             check(obj.get(k) == v, f"{name} 的 {k} 不符，停止以免誤用同名資源")
     for team, obj in squads.items():
         leader = next(iter(TEAMS[team]))
-        check(leader in agents and obj["leader_id"] == agents[leader]["id"]
-              and obj.get("instructions") == RULES[team] and obj.get("handoff_mode") == "leader",
-              f"{team} Leader、模式或規則不符")
-        members[team] = {m["member_id"]: m for m in cli("squad","member","list",obj["id"]) or []}
+        check(
+            leader in agents
+            and obj["leader_id"] == agents[leader]["id"]
+            and str(obj.get("instructions", "")).strip()
+            in (RULES[team], profiles.RULES[team])
+            and obj.get("handoff_mode") == "leader",
+            f"{team} Leader、模式或規則不符",
+        )
+        members[team] = {
+            m["member_id"]: m for m in cli("squad", "member", "list", obj["id"]) or []
+        }
         check(obj["leader_id"] in members[team], f"{team} 缺少 Leader 成員紀錄")
         expected = {agents[n]["id"]: n for n in TEAMS[team] if n in agents}
         for mid, m in members[team].items():
             check(mid in expected and m["member_type"] == "agent", f"{team} 有額外成員")
             n = expected[mid]
-            check(n == leader or m["role"] == TEAMS[team][n], f"{n} 分工不符")
+            check(
+                n == leader or m["role"] in (TEAMS[team][n], profiles.ROLES[n][0]),
+                f"{n} 分工不符",
+            )
     changes = 0
     for n, spec in specs.items():
         if n not in agents:
             print("+ Agent", n)
             changes += 1
             if apply:
-                agents[n] = cli("agent","create","--name",n,"--runtime-id",runtime,
-                    "--description",spec["description"],"--instructions",spec["instructions"],
-                    "--permission-mode","private","--max-concurrent-tasks","1")
+                agents[n] = cli(
+                    "agent",
+                    "create",
+                    "--name",
+                    n,
+                    "--runtime-id",
+                    runtime,
+                    "--description",
+                    spec["description"],
+                    "--instructions",
+                    spec["instructions"],
+                    "--permission-mode",
+                    "private",
+                    "--max-concurrent-tasks",
+                    "1",
+                )
     for team, people in TEAMS.items():
         leader = next(iter(people))
         if team not in squads:
             print("+ Squad", team)
             changes += 1
             if apply:
-                squads[team] = cli("squad","create","--name",team,"--leader",agents[leader]["id"],
-                                   "--instructions",RULES[team],"--handoff-mode","leader")
+                squads[team] = cli(
+                    "squad",
+                    "create",
+                    "--name",
+                    team,
+                    "--leader",
+                    agents[leader]["id"],
+                    "--instructions",
+                    profiles.RULES[team],
+                    "--handoff-mode",
+                    "leader",
+                )
         for n, role in people.items():
-            if n == leader or agents.get(n,{}).get("id") in members.get(team,{}):
+            if n == leader or agents.get(n, {}).get("id") in members.get(team, {}):
                 continue
             print("+ Member", team, n)
             changes += 1
             if apply:
-                cli("squad","member","add",squads[team]["id"],"--member-id",agents[n]["id"],
-                    "--type","agent","--role",role)
+                cli(
+                    "squad",
+                    "member",
+                    "add",
+                    squads[team]["id"],
+                    "--member-id",
+                    agents[n]["id"],
+                    "--type",
+                    "agent",
+                    "--role",
+                    profiles.ROLES[n][0],
+                )
     if apply:
         check(run(runtime, False) == 0, "回讀尚有缺項，請稍後重新預覽")
         print("已驗證 12 位 Agent 與兩隊分工")
     else:
         print("待新增操作", changes)
     return changes
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
@@ -115,5 +188,11 @@ if __name__ == "__main__":
     try:
         run(args.runtime, args.apply)
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as e:
-        sys.exit(f"停止，請檢查 CLI、權限及設定後重新預覽。{type(e).__name__}: " +
-                 (str(e) if isinstance(e,(ValueError,KeyError,OSError)) else "請查看 CLI 錯誤"))
+        sys.exit(
+            f"停止，請檢查 CLI、權限及設定後重新預覽。{type(e).__name__}: "
+            + (
+                str(e)
+                if isinstance(e, (ValueError, KeyError, OSError))
+                else "請查看 CLI 錯誤"
+            )
+        )
